@@ -70,7 +70,8 @@ def q1_pct_of_dp(runs: pd.DataFrame) -> pd.DataFrame:
         rows.append({"n_skus": n, "kappa": k, "policy": pol} | _ci(100 * g.pct_of_dp)
                     | {"mean_profit": g.mean_profit.mean(), "waste_rate": g.waste_rate.mean(),
                        "fill_rate": g.fill_rate.mean()})
-    return pd.DataFrame(rows).sort_values(["kappa", "iqm", "policy"], ascending=[True, False, True])
+    df = pd.DataFrame(rows).assign(_rank=lambda d: d.iqm.round(9))   # ties (float noise) fall back to the name
+    return df.sort_values(["kappa", "_rank", "policy"], ascending=[True, False, True]).drop(columns="_rank")
 
 
 def q2_vs_best_heuristic(con, summary: pd.DataFrame) -> pd.DataFrame:
@@ -80,7 +81,7 @@ def q2_vs_best_heuristic(con, summary: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame()
     best = h.loc[h.groupby(["group", "n_skus", "kappa"]).mean_profit.idxmax()].set_index(["n_skus", "kappa"])
     rows = []
-    for pol in RL:
+    for pol in sorted(summary.policy[is_rl(summary.policy)].unique()):   # includes variants such as dqn_eps10
         for base in HEURISTICS:
             d = metrics.paired_vs(con, pol, base)
             if d.empty:
@@ -163,8 +164,8 @@ def plot_q3(curves: pd.DataFrame, refs: pd.DataFrame, out: Path) -> list[Path]:
         for ax, k in zip(axes[0], kappas, strict=True):
             for pol, g in gn[gn.kappa == k].groupby("policy"):
                 s = g.groupby("env_steps").tune_profit.agg(["mean", "min", "max"])
-                ax.plot(s.index, s["mean"], label=pol, color=COLORS.get(pol))
-                ax.fill_between(s.index, s["min"], s["max"], alpha=0.15, color=COLORS.get(pol))
+                (line,) = ax.plot(s.index, s["mean"], label=pol, color=COLORS.get(pol))
+                ax.fill_between(s.index, s["min"], s["max"], alpha=0.15, color=line.get_color())
             ref = refs[(refs.n_skus == n) & (refs.kappa == k)]
             for v, r in ref.groupby(ref.tune_profit.round(1)):   # equal baselines share one labelled line
                 ax.axhline(v, color="black" if "dp" in set(r.policy) else "grey", ls="--", lw=1)

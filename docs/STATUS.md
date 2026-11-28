@@ -17,7 +17,8 @@ Run order (each command skips what is already done):
 2. [done] Tag the frozen env: `git tag v0.1-frozen-env` (env, SPEC, budget, tuned hparams). Any later env change = rerun.
 3. [done] `python scripts/run_matrix.py configs/experiments/core.yaml --jobs 8 --official` (clean tree required).
 4. [done] `python scripts/analyze.py` → `results/` tables and figures for the report.
-5. Optional, only if time remains: `calibrated.yaml` (group D), `shocks.yaml`.
+5. [done] Exploration study (group E): `analysis/exploration_v0.1/`.
+6. Optional, only if time remains: `calibrated.yaml` (group D), `shocks.yaml`.
 
 Open team decisions (DECISIONS.md "team to confirm"): D1–D8, the 500k budget, the N=5 capacity 80/48, the M2
 choices (shared 64×64 net, SAC train_freq = 1), and whether to run the optional groups at all.
@@ -57,6 +58,11 @@ Platform notes:
 - SubprocVecEnv and the runner use spawn: always run real script files with an `if __name__ == "__main__":` guard.
 
 ## History
+- 2026-11-28 (Weibo): **Exploration study** (Sanjay, PR #3) run officially with 5 seeds on the M5 (23 runs,
+  `runs_exploration/`), results in `analysis/exploration_v0.1/`. dqn_eps20 reproduces the core DQN runs exactly. ε
+  decaying over 10/20/30/60 % of training: 99.06 / 98.72 / 99.04 / 99.08 % of DP, CIs overlap (final policy
+  insensitive); longer exploration reaches 95 % later (100k → 175k steps). `analyze.py`: variants in Q2, q1 tie order
+  stable, curve bands coloured per line.
 - 2026-11-28 (Weibo): **Results v0.2** (`analysis/core_v0.2/`). Merged Sanjay's horizon-aware baselines (PR #2:
   `ss_h`, `newsvendor_h`, no orders in the last τ days); ran their 12 official jobs (no retraining, existing run_keys
   unchanged; Sanjay's own 26 runs match path for path). `analyze.py` compares RL with the best of four heuristics.
