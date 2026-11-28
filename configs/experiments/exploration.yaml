@@ -1,0 +1,20 @@
+# Exploration study (course brief: "make exploration a variable"): DQN on N = 1, kappa = 1.0 with epsilon decaying
+# over 10, 20 (tuned), 30 and 60 % of training; everything else fixed. DP and the heuristics give reference lines.
+# Run with --runs-root runs_exploration so these runs stay separate from the core matrix.
+budget: configs/budget.yaml
+builders:
+  dqn_eps10: perinv.train.train:build_variant
+  dqn_eps20: perinv.train.train:build_variant
+  dqn_eps30: perinv.train.train:build_variant
+  dqn_eps60: perinv.train.train:build_variant
+groups:
+  E:
+    envs: [configs/env/n1_k10.yaml]
+    policies:
+      - dqn_eps10
+      - dqn_eps20
+      - dqn_eps30
+      - dqn_eps60
+      - {name: dp, seeds: [0]}
+      - {name: ss, seeds: [0]}
+      - {name: ss_h, seeds: [0]}
