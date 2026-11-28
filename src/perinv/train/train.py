@@ -52,6 +52,18 @@ def train_model(cfg: EnvConfig, algo: str, hparams: dict, *, seed: int, steps: i
     return model, vecnorm, (callback.rows if callback else [])
 
 
+def base_algo(policy: str) -> str:
+    """Exploration-study variants (dqn_eps10, dqn_eps30, ...) train the base algorithm with their own settings."""
+    return policy.split("_eps")[0]
+
+
+def build_variant(ctx) -> SB3Policy:
+    """Runner builder for a settings variant: train base_algo(ctx.policy) with the variant's hparams
+    (configs/algo/<variant>.yaml). The run keeps the variant's name, so its train_key differs from the base algo's."""
+    import dataclasses
+    return build(dataclasses.replace(ctx, policy=base_algo(ctx.policy)))
+
+
 def build(ctx) -> SB3Policy:
     algo = ctx.policy
     check_algo(algo, ctx.cfg)

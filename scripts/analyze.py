@@ -122,9 +122,14 @@ def plot_q2(q2: pd.DataFrame, out: Path) -> Path:
     return path
 
 
+def is_rl(policy: pd.Series) -> pd.Series:
+    """RL runs, including settings variants such as the exploration study's dqn_eps10 (base algorithm dqn)."""
+    return policy.str.split("_eps").str[0].isin(RL)
+
+
 def learning_curves(runs: pd.DataFrame, runs_root: Path) -> pd.DataFrame:
     frames = []
-    for r in runs[runs.policy.isin(RL)].itertuples():
+    for r in runs[is_rl(runs.policy)].itertuples():
         f = runs_root / r.run_name / "learning_curve.csv"
         if f.exists():
             env_path = yaml.safe_load((f.parent / "config.yaml").read_text())["env_path"]
@@ -136,7 +141,7 @@ def learning_curves(runs: pd.DataFrame, runs_root: Path) -> pd.DataFrame:
 def q3_efficiency(runs: pd.DataFrame, curves: pd.DataFrame) -> pd.DataFrame:
     """CPU cost per run and the env steps a run needs to first reach 95 % of its own final tune-path profit."""
     rows = []
-    for (n, k, pol), g in runs[runs.policy.isin(RL)].groupby(["n_skus", "kappa", "policy"]):
+    for (n, k, pol), g in runs[is_rl(runs.policy)].groupby(["n_skus", "kappa", "policy"]):
         steps95 = []
         for _, c in curves[(curves.n_skus == n) & (curves.kappa == k) & (curves.policy == pol)].groupby("seed"):
             c = c.sort_values("env_steps")
