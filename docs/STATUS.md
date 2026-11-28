@@ -4,10 +4,10 @@
 > Agents: read this first, then [SPEC.md](SPEC.md). Project summary: [README.md](../README.md).
 
 **Last updated:** 2026-11-23 · **Phase:** Week 2. **Deadline: everything due Dec 6.** All code for the core
-experiments exists; core results are in analysis/core_v0.1/.
+experiments exists; core results are in analysis/core_v0.2/.
 
 ## Current step
-**Report writing** from `analysis/core_v0.1/` (README there has the numbers and caveats). Tuning, the official
+**Report writing** from `analysis/core_v0.2/` (README there has the numbers and caveats). Tuning, the official
 core runs and the analysis are done (History). Optional groups (`calibrated.yaml`, `shocks.yaml`) only if time remains. M2 code, the review fixes and the
 smoke run landed on 2026-11-23 (History).
 
@@ -57,6 +57,11 @@ Platform notes:
 - SubprocVecEnv and the runner use spawn: always run real script files with an `if __name__ == "__main__":` guard.
 
 ## History
+- 2026-11-28 (Weibo): **Results v0.2** (`analysis/core_v0.2/`). Merged Sanjay's horizon-aware baselines (PR #2:
+  `ss_h`, `newsvendor_h`, no orders in the last τ days); ran their 12 official jobs (no retraining, existing run_keys
+  unchanged; Sanjay's own 26 runs match path for path). `analyze.py` compares RL with the best of four heuristics.
+  `ss_h` is best everywhere (+5 % over ss; 99.9 / 98.7 % of DP at N = 1). Against it: SAC 99.8–100.8 % (ahead only at
+  κ = 1.0, N ≤ 2), PPO 97.7–100.4 %, A2C 91.5–95.3 %. v0.1's "+5 %" is superseded.
 - 2026-11-24 (Weibo): **Core results.** 124/124 official runs (ed56d2c, 12.2 CPU-h) and the analysis
   (`scripts/analyze.py` now writes q1 % of DP, q2 paired vs best heuristic, q3 efficiency + learning curves); copied
   to `analysis/core_v0.1/`. SAC ≥ 99.5 % of DP at N = 1 and ≈ +5 % over the best heuristic at every N; PPO +3–5 %;

@@ -53,7 +53,7 @@ def plot_profit(summary, out: Path) -> list[Path]:
     return written
 
 
-HEURISTICS = ["ss", "newsvendor"]
+HEURISTICS = ["ss", "newsvendor", "ss_h", "newsvendor_h"]   # _h: no orders in the last τ days
 RL = ["ppo", "a2c", "sac", "dqn", "maskppo"]
 COLORS = {"ppo": "#4C78A8", "a2c": "#F58518", "sac": "#54A24B", "dqn": "#B279A2", "maskppo": "#E45756"}
 
@@ -198,8 +198,9 @@ def reference_tune_profit(curves: pd.DataFrame, crn_root: str) -> pd.DataFrame:
         for name, pol in pols.items():
             rows.append({"n_skus": n, "kappa": k, "policy": name,
                          "tune_profit": float(evaluate(pol, env, tune).per_path()["profit"].mean())})
-        rows.append({"n_skus": n, "kappa": k, "policy": "ss",
-                     "tune_profit": s_S.search(cfg, PerishableInventoryEnv, tune)[1]})
+        for name, h in (("ss", False), ("ss_h", True)):
+            rows.append({"n_skus": n, "kappa": k, "policy": name,
+                         "tune_profit": s_S.search(cfg, PerishableInventoryEnv, tune, horizon_aware=h)[1]})
     return pd.DataFrame(rows)
 
 

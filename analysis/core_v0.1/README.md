@@ -1,5 +1,8 @@
 # Core experiment results (v0.1-frozen-env)
 
+> **Superseded by [core_v0.2](../core_v0.2/README.md).** The Q2 numbers below compare RL with heuristics that keep
+> ordering in the last τ days; against the horizon-aware (s,S) RL is at par, not +5 %. Q1 and Q3 are unchanged.
+
 All 124 official runs of `configs/experiments/core.yaml`: group A (N = 1) and group B (N = 2, 5), κ = 0.6 and 1.0,
 5 seeds per RL algorithm, 500k env steps each, tuned hyperparameters from `configs/tuned/`. Code at commit
 `ed56d2c` (tag `v0.1-frozen-env`), clean tree (`official = True` in every manifest). 12.2 CPU-hours on an M5 Mac.

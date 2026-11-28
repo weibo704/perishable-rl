@@ -1,0 +1,14 @@
+2026-11-28 09:00:21,456 INFO perinv.runner: 136 jobs: 12 to run, 124 skipped or blocked
+2026-11-28 09:00:23,919 INFO perinv.runner: done A-N1-k1-newsvendor_h-s0: mean profit 588.01
+2026-11-28 09:00:23,922 INFO perinv.runner: done A-N1-k0.6-newsvendor_h-s0: mean profit 503.12
+2026-11-28 09:00:25,744 INFO perinv.runner: done B-N2-k1-newsvendor_h-s0: mean profit 1177.73
+2026-11-28 09:00:25,803 INFO perinv.runner: done B-N2-k0.6-newsvendor_h-s0: mean profit 967.29
+2026-11-28 09:00:27,741 INFO perinv.runner: done B-N5-k0.6-newsvendor_h-s0: mean profit 2454.59
+2026-11-28 09:00:27,741 INFO perinv.runner: done B-N5-k1-newsvendor_h-s0: mean profit 2940.20
+2026-11-28 09:00:28,923 INFO perinv.runner: done A-N1-k0.6-ss_h-s0: mean profit 503.12
+2026-11-28 09:00:34,354 INFO perinv.runner: done B-N2-k0.6-ss_h-s0: mean profit 968.30
+2026-11-28 09:00:34,517 INFO perinv.runner: done B-N5-k0.6-ss_h-s0: mean profit 2459.57
+2026-11-28 09:00:35,141 INFO perinv.runner: done A-N1-k1-ss_h-s0: mean profit 649.63
+2026-11-28 09:00:46,922 INFO perinv.runner: done B-N2-k1-ss_h-s0: mean profit 1302.55
+2026-11-28 09:00:47,208 INFO perinv.runner: done B-N5-k1-ss_h-s0: mean profit 3281.29
+done=12 failed=0 skipped/blocked=124
